@@ -71,4 +71,4 @@ Today, the project is already set up. We'll walk through that. But first, let's 
 - **Iteration:** Efficient loop over EntityQuery
 - **Structural Change:** Change Layout in World
 
-[Next Chapter ->](2-Make-An-Entity)
+[Next Chapter ->](/Couse-of-a-Boat/2-Make-An-Entity)
