@@ -1,4 +1,4 @@
-## Course of a Boat
+### [Course of a Boat](Home)
 1. [Make An Entity](A-Make-An-Entity)
    - [Intro](A-Make-An-Entity#a---make-an-entity)
    - [Task](A-Make-An-Entity#task)
