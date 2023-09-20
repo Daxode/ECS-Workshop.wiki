@@ -11,11 +11,11 @@ The ECS `Prefab` component is special:
 
 Let's get the Entity with `prefab` on it.
 `Course-of-a-Boat/Assets/Scripts/BuyingStationAuthor.cs`
-<img src="images/C-CodeP1.png">
+<img src="./images/C-CodeP1.png">
 
 Let's copy the prefab entity.
 `Course-of-a-Boat/Assets/Scripts/Runtime/BuyingSystem.cs`
-<img src="images/C-CodeP2.png">
+<img src="./images/C-CodeP2.png">
 
 Now for your task, you have to spawn some previews, in the steps:
 - Spawn all previews, with scale zero
@@ -26,7 +26,7 @@ You'll run into a problem with step one. You want to create them once, but `OnCr
 1. `state.RequireForUpdate` will stop a system from running on update until at ceartin EntityQuery, or singular component exists.
 2. You can implement `ISystemStartStop`, which adds methods that run just before the very first `OnUpdate`, and the first time `OnUpdate` is no longer updated.
 `Course-of-a-Boat/Assets/Scripts/Runtime/BuyingSystem.cs`
-<img src="images/C-CodeP3.png">
+<img src="./images/C-CodeP3.png">
 
 ### Summary
 - `RequireForUpdate` waits System until match
@@ -42,7 +42,7 @@ You'll run into a problem with step one. You want to create them once, but `OnCr
 - Scale to 0 upon boat deselect
 
 ### Expect Result
-<img alt="Expected Result showing different boats" src="images/TaskCExpectedResult.gif">
+<img alt="Expected Result showing different boats" src="./images/TaskCExpectedResult.gif">
 
 Ask for help if you're stuck, not gonna learn much if you just open the answer :P When done, you can use it to validate your solution. [Task C Solution](https://github.com/Daxode/ECS-Workshop/commit/d0bb993a92b707e4daeea17638a7a1631c199eb7).
 
