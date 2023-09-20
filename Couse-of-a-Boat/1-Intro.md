@@ -13,29 +13,29 @@
 
 ## What is it?
 <p align="center">
-    <img align="center"width="200" src="Resources/TechStack.png" alt="Tech stack Visual">
+    <img align="center"width="200" src="images/TechStack.png" alt="Tech stack Visual">
 </p>
 
 Workshop focus:
 <p align="center">
-    <img align="center"width="200" src="Resources/TechStackHighlightECS.png" alt="Tech stack Visual for Entities">
+    <img align="center"width="200" src="images/TechStackHighlightECS.png" alt="Tech stack Visual for Entities">
 </p>
 
 Might touch on:
 <p align="center">
-    <img align="center"width="200" src="Resources/TechStackHighlightECSExtra.png" alt="Tech stack Visual for Entities, Burst and Mathematics">
+    <img align="center"width="200" src="images/TechStackHighlightECSExtra.png" alt="Tech stack Visual for Entities, Burst and Mathematics">
 </p>
 
 ## Mental Model
 
 GO:
 <p align="center">
-    <img align="center"width="200" src="Resources/MentalModelGO.png" alt="Tech stack Visual">
+    <img align="center"width="200" src="images/MentalModelGO.png" alt="Tech stack Visual">
 </p>
 
 ECS:
 <p align="center">
-    <img align="center"width="200" src="Resources/MentalModelECS.png" alt="Tech stack Visual">
+    <img align="center"width="200" src="images/MentalModelECS.png" alt="Tech stack Visual">
 </p>
 
 
@@ -71,4 +71,4 @@ Today, the project is already set up. We'll walk through that. But first, let's 
 - **Iteration:** Efficient loop over EntityQuery
 - **Structural Change:** Change Layout in World
 
-[Next Chapter ->](2-Make-An-Entity.md)
+[Next Chapter ->](2-Make-An-Entity)

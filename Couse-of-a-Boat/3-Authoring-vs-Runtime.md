@@ -34,9 +34,52 @@ So, use `TransformUsageFlags` to request the kind of transform usage your featur
 
 Now that you have an Entity from `GetEntity` you can add what you want to it.
 So from:
-![](Resources/A-CodeP3.png)
+```cs
+// ...
+public void OnCreate(ref SystemState state)
+{
+    // Create an entity during runtime
+    var harbour = state.EntityManager.CreateEntity();
+
+    // Add BuyingStationData to the entity `harbour`
+    state.EntityManager.AddComponentData(harbour, new BuyingStationData
+    {
+        selectedBoat = -1
+    });
+
+    // Add buffer containing BoatShopItemElement's to the `harbour` entity
+    var boatItems = state.EntityManager.AddBuffer<BoatShopItemElement>(harbour);
+    // Add example items to buffer
+    boatItems.Add(new BoatShopItemElement { price = 5 });
+    boatItems.Add(new BoatShopItemElement { price = 10 });
+    boatItems.Add(new BoatShopItemElement { price = 15 });
+}
+// ...
+```
 To This:
-![](Resources/B-CodeP1.png)
+```cs
+public class BuyingStationBaker : Baker<BuyingStationAuthor>
+{
+    public override void Bake(BuyingStationAuthor authoring)
+    {
+        // Requests the baked GameObject to create an associated entity. 
+        // If other baker already called GetEntity for this GO, it gets that one. 
+        var harbour = GetEntity(TransformUsageFlags.Renderable);
+
+        // Add BuyingStationData to the entity `harbour`
+        AddComponent(harbour, new BuyingStationData
+        {
+            selectedBoat = -1
+        });
+
+        // Add buffer containing BoatShopItemElement's to the `harbour` entity
+        var boatItems = AddBuffer<BoatShopItemElement>(harbour);    
+        // Add actual items to buffer
+        foreach (var boatItem in authoring.boats)
+            boatItems.Add(new BoatShopItemElement { price = boatItem.price });
+    }
+}
+```
 
 ### Summary
 - **SubScenes** only stores Runtime Data 
@@ -52,11 +95,12 @@ To This:
 - Without adding any new components to the prefab **Boat**, make it move up and down.
 
 ### Expect Result
-![Expected Result showing boat going up and down](Resources/TaskBExpectedResult.gif)
+<img alt="Expected Result showing boat going up and down" src="images/TaskBExpectedResult.gif">
+
 ### Bonus Task
 Make `MoveUpAndDownAuthor.addGameObjectYToOffset` affect baked result.
 
 Ask for help if you're stuck, not gonna learn much if you just open the answer :P When done, you can use it to validate your solution. [Task B Solution](https://github.com/Daxode/ECS-Workshop/commit/b9b91d09fbed8866bf4c074252d1092c34415733).
 
 -----
-[<- Previous Chapter](2-Make-An-Entity.md) | [Next Chapter ->](4-Instantiate-Prefab.md)
+[<- Previous Chapter](2-Make-An-Entity) | [Next Chapter ->](4-Instantiate-Prefab)

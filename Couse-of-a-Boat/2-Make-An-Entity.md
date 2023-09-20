@@ -54,7 +54,6 @@ public void OnCreate(ref SystemState state)
     // Add BuyingStationData to the entity `harbour`
     state.EntityManager.AddComponentData(harbour, new BuyingStationData
     {
-        money = 0,
         selectedBoat = -1
     });
 
@@ -166,7 +165,8 @@ struct MoveUpAndDown : ...
 Write a system creating two entities, changing the position.y in the component `LocalTransform`. Value should move up and down over time.
 
 ### Expect Result
-![Expected Result showing y going up and down](Resources/TaskAExpectedResult.gif)
+<img alt="Expected Result showing y going up and down" src="images/TaskAExpectedResult.gif">
+
 ### Bonus Task
 1. Make it so the different entities do not peak position.y at the same time. 
 2. Additionally add `MoveUpAndDown.offset` to the y position of your `LocalTransform`. _(This will be used later to help authoring inside the editor)_
@@ -174,6 +174,6 @@ Write a system creating two entities, changing the position.y in the component `
 Ask for help if you're stuck, not gonna learn much if you just open the answer :P When done, you can use it to validate your solution. [Task A Solution](https://github.com/Daxode/ECS-Workshop/commit/8c734de184d8cb09f0a23edc1239722d2365d303).
 
 -----
-[<- Previous Chapter](1-Intro.md) | [Next Chapter ->](3-Authoring-vs-Runtime.md)
+[<- Previous Chapter](1-Intro) | [Next Chapter ->](3-Authoring-vs-Runtime)
 
 [EntitiesDocs]: https://docs.unity3d.com/Packages/com.unity.entities@latest
