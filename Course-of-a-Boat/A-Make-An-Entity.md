@@ -165,7 +165,7 @@ struct MoveUpAndDown : ...
 Write a system creating two entities, changing the position.y in the component `LocalTransform`. Value should move up and down over time.
 
 ### Expect Result
-<img alt="Expected Result showing y going up and down" src="./images/TaskAExpectedResult.gif">
+<img alt="Expected Result showing y going up and down" src="Course-of-a-Boat/images/TaskAExpectedResult.gif">
 
 ### Bonus Task
 1. Make it so the different entities do not peak position.y at the same time. 
