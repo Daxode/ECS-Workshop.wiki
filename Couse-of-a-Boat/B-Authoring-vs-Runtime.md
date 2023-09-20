@@ -95,7 +95,7 @@ public class BuyingStationBaker : Baker<BuyingStationAuthor>
 - Without adding any new components to the prefab **Boat**, make it move up and down.
 
 ### Expect Result
-<img alt="Expected Result showing boat going up and down" src="./images/TaskBExpectedResult.gif">
+<img alt="Expected Result showing boat going up and down" src="Couse-of-a-Boat/images/TaskBExpectedResult.gif">
 
 ### Bonus Task
 Make `MoveUpAndDownAuthor.addGameObjectYToOffset` affect baked result.
@@ -103,4 +103,4 @@ Make `MoveUpAndDownAuthor.addGameObjectYToOffset` affect baked result.
 Ask for help if you're stuck, not gonna learn much if you just open the answer :P When done, you can use it to validate your solution. [Task B Solution](https://github.com/Daxode/ECS-Workshop/commit/b9b91d09fbed8866bf4c074252d1092c34415733).
 
 -----
-[<- Previous Chapter](2-Make-An-Entity) | [Next Chapter ->](4-Instantiate-Prefab)
+[<- Previous Chapter](A-Make-An-Entity) | [Next Chapter ->](C-Instantiate-Prefab)

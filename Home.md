@@ -2,9 +2,7 @@
 - GameObject, MonoBehaviour knowledge
 - C# confidence
 - Eager to learn
-- C# IDE - VS2022 or Rider2023
-
-(**Hint:** If Visual Studio or VSCode is not Auto-Completing, goto `Window>Package Manager` and install the Visual Studio extension. Remember to set `Edit>Preferences>External Editors` to your IDE of choice.)
+- C# IDE - VS2022+ or Rider2023+, VSCode _can_ work
 
 ## Check Setup
 - **Unity 2023.3.6f1** installed
@@ -71,4 +69,4 @@ Today, the project is already set up. We'll walk through that. But first, let's 
 - **Iteration:** Efficient loop over EntityQuery
 - **Structural Change:** Change Layout in World
 
-[Next Chapter ->](/Couse-of-a-Boat/2-Make-An-Entity)
+[Start Chapter ->](A-Make-An-Entity)
