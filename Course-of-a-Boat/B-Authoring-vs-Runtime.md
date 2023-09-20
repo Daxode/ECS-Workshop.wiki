@@ -95,7 +95,7 @@ public class BuyingStationBaker : Baker<BuyingStationAuthor>
 - Without adding any new components to the prefab **Boat**, make it move up and down.
 
 ### Expect Result
-<img alt="Expected Result showing boat going up and down" src="Couse-of-a-Boat/images/TaskBExpectedResult.gif">
+<img alt="Expected Result showing boat going up and down" src="Course-of-a-Boat/images/TaskBExpectedResult.gif">
 
 ### Bonus Task
 Make `MoveUpAndDownAuthor.addGameObjectYToOffset` affect baked result.
