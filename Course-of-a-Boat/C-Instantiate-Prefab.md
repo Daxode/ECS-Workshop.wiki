@@ -11,11 +11,32 @@ The ECS `Prefab` component is special:
 
 Let's get the Entity with `prefab` on it.
 `Course-of-a-Boat/Assets/Scripts/BuyingStationAuthor.cs`
-<img src="Course-of-a-Boat/images/C-CodeP1.png">
+```cs
+foreach (var boatItem in authoring.boats)
+{
+    var boatPrefab = GetEntity(boatItem.boat, TransformUsageFlags.Dynamic);
+    boatItems.Add(new BoatShopItemElement
+    {
+        price = boatItem.price,
+        boatPrefab = boatPrefab
+    });
+}
+```
 
 Let's copy the prefab entity.
 `Course-of-a-Boat/Assets/Scripts/Runtime/BuyingSystem.cs`
-<img src="Course-of-a-Boat/images/C-CodeP2.png">
+```cs
+foreach (var (..., ltw) in SystemAPI.Query<..., RefRO<LocalToWorld>>())
+{
+    // ...
+    if (buyingStation.ValueRO.selectedBoat >= 0 && buyingStation.ValueRO.money >= boatShopItems[buyingStation.ValueRO.selectedBoat].price)
+    {
+        // ...
+        var boat = state.EntityManager.Instantiate(selectedBoat.boatPrefab);
+        SystemAPI.SetComponent(boat, LocalTransform.FromMatrix(ltw.ValueRO.Value));
+    }
+}
+```
 
 Now for your task, you have to spawn some previews, in the steps:
 - Spawn all previews, with scale zero
@@ -26,7 +47,27 @@ You'll run into a problem with step one. You want to create them once, but `OnCr
 1. `state.RequireForUpdate` will stop a system from running on update until at ceartin EntityQuery, or singular component exists.
 2. You can implement `ISystemStartStop`, which adds methods that run just before the very first `OnUpdate`, and the first time `OnUpdate` is no longer updated.
 `Course-of-a-Boat/Assets/Scripts/Runtime/BuyingSystem.cs`
-<img src="Course-of-a-Boat/images/C-CodeP3.png">
+```cs
+public partial struct BuyingSystem : ISystem, ISystemStartStop
+{
+    public void OnCreate(ref SystemState state)
+    {
+        state.RequireForUpdate<BuyingStationData>();
+    }
+
+    public void OnStartRunning(ref SystemState state)
+    {
+        Debug.Log("BuyingSystem started");
+    }
+
+    public void OnStopRunning(ref SystemState state)
+    {
+        Debug.Log("BuyingSystem stopped");
+    }
+
+    // ...
+}
+```
 
 ### Summary
 - `RequireForUpdate` waits System until match
