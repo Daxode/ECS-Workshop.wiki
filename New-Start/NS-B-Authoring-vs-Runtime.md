@@ -81,7 +81,7 @@ As:
 - Without adding any new components to the prefab **SpellBall**, make the object use `Lifetime`.
 
 ### Expect Result
-<img src="Course-of-a-Boat/images/TaskBExpectedResult.gif">
+<img src="New-Start/images/TaskBExpectedResult.gif">
 
 ### Bonus Task
 Think about how you can use Bakers to create authoring workflows. 

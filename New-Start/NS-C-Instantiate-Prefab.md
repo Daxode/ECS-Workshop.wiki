@@ -127,7 +127,7 @@ Finish `EnemySpawnAuthor` to make enemies spawn at intervals
 
 
 ### Expect Result
-<img src="Course-of-a-Boat/images/TaskCExpectedResult.gif">
+<img src="New-Start/images/TaskCExpectedResult.gif">
 
 ### Bonus Task
 - Make it spawn at a given location based on the authoring object's transform. Making it possible to have multiple spawners.
