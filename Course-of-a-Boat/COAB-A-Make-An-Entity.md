@@ -174,6 +174,6 @@ Write a system creating two entities, changing the position.y in the component `
 Ask for help if you're stuck, not gonna learn much if you just open the answer :P When done, you can use it to validate your solution. [Task A Solution](https://github.com/Daxode/ECS-Workshop/commit/8c734de184d8cb09f0a23edc1239722d2365d303).
 
 -----
-[<- Back to Home](Home) | [Next Chapter ->](B-Authoring-vs-Runtime)
+[<- Back to Home](Home) | [Next Chapter ->](COAB-B-Authoring-vs-Runtime)
 
 [EntitiesDocs]: https://docs.unity3d.com/Packages/com.unity.entities@latest

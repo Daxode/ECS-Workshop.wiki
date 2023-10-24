@@ -35,51 +35,37 @@ So, use `TransformUsageFlags` to request the kind of transform usage your featur
 Now that you have an Entity from `GetEntity` you can add what you want to it.
 So from:
 ```cs
-// ...
 public void OnCreate(ref SystemState state)
 {
-    // Create an entity during runtime
-    var harbour = state.EntityManager.CreateEntity();
-
-    // Add BuyingStationData to the entity `harbour`
-    state.EntityManager.AddComponentData(harbour, new BuyingStationData
+    var playerEntity = state.EntityManager.CreateEntity();
+    state.EntityManager.AddComponentData(playerEntity,  new PlayerMovement
     {
-        selectedBoat = -1
+        speed = 1.0f
     });
-
-    // Add buffer containing BoatShopItemElement's to the `harbour` entity
-    var boatItems = state.EntityManager.AddBuffer<BoatShopItemElement>(harbour);
-    // Add example items to buffer
-    boatItems.Add(new BoatShopItemElement { price = 5 });
-    boatItems.Add(new BoatShopItemElement { price = 10 });
-    boatItems.Add(new BoatShopItemElement { price = 15 });
+    state.EntityManager.SetName(playerEntity, "Player");
+    state.EntityManager.AddComponentData(playerEntity, LocalTransform.Identity);
 }
-// ...
 ```
 To This:
 ```cs
-public class BuyingStationBaker : Baker<BuyingStationAuthor>
+class Baker : Baker<PlayerMovementAuthor>
 {
-    public override void Bake(BuyingStationAuthor authoring)
+    public override void Bake(PlayerMovementAuthor authoring)
     {
-        // Requests the baked GameObject to create an associated entity. 
-        // If other baker already called GetEntity for this GO, it gets that one. 
-        var harbour = GetEntity(TransformUsageFlags.Renderable);
-
-        // Add BuyingStationData to the entity `harbour`
-        AddComponent(harbour, new BuyingStationData
+        var playerEntity = GetEntity(TransformUsageFlags.Dynamic);
+        AddComponent(playerEntity,  new PlayerMovement
         {
-            selectedBoat = -1
+            speed = authoring.speed
         });
-
-        // Add buffer containing BoatShopItemElement's to the `harbour` entity
-        var boatItems = AddBuffer<BoatShopItemElement>(harbour);    
-        // Add actual items to buffer
-        foreach (var boatItem in authoring.boats)
-            boatItems.Add(new BoatShopItemElement { price = boatItem.price });
     }
 }
 ```
+
+As:
+- `state.EntityManager.CreateEntity()` becomes `GetEntity(...)`
+- `state.EntityManager.AddComponentData(...)` becomes `AddComponent(...)`
+- `state.EntityManager.SetName(playerEntity, "Player")` is described by the baked GO's name
+- `state.EntityManager.AddComponentData(playerEntity, LocalTransform.Identity)` is described by requesting `TransformUsageFlags.Dynamic` in `GetEntity`
 
 ### Summary
 - **SubScenes** only stores Runtime Data 
@@ -91,16 +77,17 @@ public class BuyingStationBaker : Baker<BuyingStationAuthor>
 ---------
 
 ## Task
-- No longer add the two ‘fake’ `MoveUpDown` entities.
-- Without adding any new components to the prefab **Boat**, make it move up and down.
+- No longer add the two ‘fake’ `Lifetime` entities.
+- Without adding any new components to the prefab **SpellBall**, make the object use `Lifetime`.
 
 ### Expect Result
-<img alt="Expected Result showing boat going up and down" src="Course-of-a-Boat/images/TaskBExpectedResult.gif">
+<img src="Course-of-a-Boat/images/TaskBExpectedResult.gif">
 
 ### Bonus Task
-Make `MoveUpAndDownAuthor.addGameObjectYToOffset` affect baked result.
+Think about how you can use Bakers to create authoring workflows. 
+E.g. using nanoseconds during runtime but still wanting to type in seconds as a level designer.
 
-Ask for help if you're stuck, not gonna learn much if you just open the answer :P When done, you can use it to validate your solution. [Task B Solution](https://github.com/Daxode/ECS-Workshop/commit/b9b91d09fbed8866bf4c074252d1092c34415733).
+Remember, ask for help if you're stuck. The answer is here, but not going to learn much if you just open the answer :P When done, you can use it to validate your solution. [Task B Solution](https://github.com/Daxode/ECS-Workshop/commit/741e4cf858d0608db22636271e4adfefd2b6f740).
 
 -----
-[<- Previous Chapter](A-Make-An-Entity) | [Next Chapter ->](C-Instantiate-Prefab)
+[<- Previous Chapter](NS-A-Make-An-Entity) | [Next Chapter ->](NS-C-Instantiate-Prefab)

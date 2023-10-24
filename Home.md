@@ -5,9 +5,9 @@
 - C# IDE - VS2022+ or Rider2023+, VSCode _can_ work
 
 ## Check Setup
-- **Unity 2023.3.6f1** installed
+- **Unity 2023.3.11f1** installed
 - Cloned Repository Locally
-- Tried opening `/Course-of-a-Boat`
+- Tried opening the project (e.g. `/New-Start`)
 
 ## What is it?
 <p align="center">
@@ -69,4 +69,4 @@ Today, the project is already set up. We'll walk through that. But first, let's 
 - **Iteration:** Efficient loop over EntityQuery
 - **Structural Change:** Change Layout in World
 
-[Start Chapter ->](A-Make-An-Entity)
+[Start Chapter ->](NS-A-Make-An-Entity)

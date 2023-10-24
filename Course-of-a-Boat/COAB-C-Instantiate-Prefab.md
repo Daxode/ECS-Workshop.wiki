@@ -88,4 +88,4 @@ public partial struct BuyingSystem : ISystem, ISystemStartStop
 Ask for help if you're stuck, not gonna learn much if you just open the answer :P When done, you can use it to validate your solution. [Task C Solution](https://github.com/Daxode/ECS-Workshop/commit/d0bb993a92b707e4daeea17638a7a1631c199eb7).
 
 -----
-[<- Previous Chapter](B-Authoring-vs-Runtime) | Next Chapter (WIP) ->
+[<- Previous Chapter](COAB-B-Authoring-vs-Runtime) | Next Chapter (WIP) ->
