@@ -1,5 +1,4 @@
 ### [Overview](Home)
-### [**Main Project:** `/New-Start`]()
 1. [Make An Entity](NS-A-Make-An-Entity)
    - [Intro](NS-A-Make-An-Entity#a---make-an-entity)
    - [Task](NS-A-Make-An-Entity#task)
@@ -12,9 +11,9 @@
 4. Rest is work in progress..
 
 <details>
-  <summary></summary>
+  <summary>Old Archive</summary>
 
-   ### Past project: `/Course of a Boat`
+   `/Course of a Boat`
    1. [Make An Entity](COAB-A-Make-An-Entity)
       - [Intro](COAB-A-Make-An-Entity#a---make-an-entity)
       - [Task](COAB-A-Make-An-Entity#task)
@@ -24,5 +23,4 @@
    3. [Instantiate Prefab](COAB-C-Instantiate-Prefab)
       - [Intro](COAB-C-Instantiate-Prefab#c---instantiate-prefab)
       - [Task](COAB-C-Instantiate-Prefab#task)
-   4. Rest is work in progress..  
 </details>
